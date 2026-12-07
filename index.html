@@ -263,6 +263,7 @@
                                 <th class="py-3.5 px-3 text-center">Rubrik 2 (/40)</th>
                                 <th class="py-3.5 px-3 text-center">Laporan Kumpulan (/20)</th>
                                 <th class="py-3.5 px-3 text-center">Jumlah (/100)</th>
+                                <th class="py-3.5 px-3 text-center">Tarikh &amp; Masa</th>
                                 <th class="py-3.5 px-4">Catatan</th>
                             </tr>
                         </thead>
@@ -367,6 +368,7 @@
                                 <div>
                                     <h4 id="gradingStudentName" class="text-base font-extrabold text-slate-900">-</h4>
                                     <p id="gradingStudentMeta" class="text-xs text-slate-500 mt-0.5">-</p>
+                                    <p id="gradingLastSaved" class="text-[11px] font-semibold text-emerald-700 mt-1"></p>
                                 </div>
                                 <button type="button" id="clearRubricBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 self-start sm:self-auto">
                                     Kosongkan Skor
@@ -616,6 +618,7 @@
                                     <th class="py-3.5 px-3">Nama Penuh</th>
                                     <th class="py-3.5 px-3 text-center">Kelas</th>
                                     <th class="py-3.5 px-3 text-center">Kumpulan</th>
+                                    <th class="py-3.5 px-3 text-center">Amali 1 – 6</th>
                                     <th class="py-3.5 px-3 text-center">Purata (/100)</th>
                                     <th class="py-3.5 px-4 text-right">Tindakan</th>
                                 </tr>
@@ -755,6 +758,7 @@
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNpCNa4-_aAueAaWYFcIH-oiokFHqEOQY9zb3lckJzdpvTKD76yDfKM5tZxf8CXZI/exec';
  	const GOOGLE_SHEET_URL  = 'https://docs.google.com/spreadsheets/d/17nPJqN6bGWRmxCc9NhTp6CpJiPZ0Znln-g0NR7rLLuo/edit?usp=sharing';
 
+
         const LOCAL_CACHE_KEY = 'portalAmaliCache_v8';
         const TOTAL_LABS = 6;
 
@@ -829,6 +833,31 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        // Format tarikh & masa kepada dd/mm/yyyy, HH:MM
+        function formatDateTime(isoStr) {
+            if (!isoStr) return '-';
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '-';
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const yyyy = d.getFullYear();
+            const hh = String(d.getHours()).padStart(2, '0');
+            const min = String(d.getMinutes()).padStart(2, '0');
+            return `${dd}/${mm}/${yyyy}, ${hh}:${min}`;
+        }
+
+        // Pilih masa terkini antara rubrik dan laporan bagi amali tersebut
+        function getLatestTimestamp(tsA, tsB) {
+            const tA = tsA ? new Date(tsA).getTime() : 0;
+            const tB = tsB ? new Date(tsB).getTime() : 0;
+            const validA = !isNaN(tA) && tA > 0;
+            const validB = !isNaN(tB) && tB > 0;
+            if (validA && validB) return tA >= tB ? tsA : tsB;
+            if (validA) return tsA;
+            if (validB) return tsB;
+            return '';
         }
 
         function showToast(msg, type = 'info') {
@@ -1056,14 +1085,15 @@
 
         function getGroupReport(className, amali, group) {
             const num = normalizeGroupNumber(group);
-            if (!className || !num) return { mark: null, notes: '' };
+            if (!className || !num) return { mark: null, notes: '', updatedAt: '' };
             const cls = String(className).toUpperCase();
             const entry = reports[`${cls}|${amali}|${num}`] || reports[`${cls}|${amali}|K${num}`];
-            if (!entry) return { mark: null, notes: '' };
+            if (!entry) return { mark: null, notes: '', updatedAt: '' };
             const markVal = entry.mark !== undefined ? entry.mark : entry.score;
             return {
                 mark: (markVal === '' || markVal === null || markVal === undefined || isNaN(markVal)) ? null : Number(markVal),
-                notes: entry.notes || entry.remark || ''
+                notes: entry.notes || entry.remark || '',
+                updatedAt: entry.updatedAt || ''
             };
         }
 
@@ -1097,6 +1127,9 @@
                 r1Total, r2Total, reportMark,
                 notes: g.notes || '',
                 reportNotes: rep.notes || '',
+                rubricUpdatedAt: g.updatedAt || '',
+                reportUpdatedAt: rep.updatedAt || '',
+                updatedAt: getLatestTimestamp(g.updatedAt, rep.updatedAt),
                 total100
             };
         }
@@ -1386,6 +1419,7 @@
                         <td class="py-3.5 px-3 text-center font-bold text-indigo-700">${res.hasR2 ? res.r2Total : '-'}</td>
                         <td class="py-3.5 px-3 text-center font-bold text-sky-700">${res.hasReport ? res.reportMark : '-'}</td>
                         <td class="py-3.5 px-3 text-center font-extrabold ${res.graded ? 'text-slate-900' : 'text-slate-300'}">${res.graded ? res.total100 : '-'}</td>
+                        <td class="py-3.5 px-3 text-center font-mono text-[11px] text-slate-500 whitespace-nowrap">${formatDateTime(res.updatedAt)}</td>
                         <td class="py-3.5 px-4 text-slate-500">${notesList ? escapeHtml(notesList) : '-'}</td>
                     </tr>
                 `;
@@ -1529,6 +1563,9 @@
             sidebar.innerHTML = list.map(s => {
                 const res = calculateLabScore(s.grades[String(amali)], s.className, amali, s.group);
                 const isSelected = s.matric === selectedRubricMatric;
+                const timeBadge = res.rubricUpdatedAt
+                    ? `<p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(formatDateTime(res.rubricUpdatedAt))}</p>`
+                    : '';
                 return `
                     <button type="button" data-matric="${escapeHtml(s.matric)}" class="rubric-stu-item w-full text-left px-4 py-3 flex items-center justify-between gap-2 transition ${
                         isSelected ? 'bg-theme-50 border-l-4 border-theme-600' : 'hover:bg-slate-50'
@@ -1536,6 +1573,7 @@
                         <div class="min-w-0">
                             <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(s.name)}</p>
                             <p class="text-[11px] font-mono text-slate-500">${escapeHtml(s.matric)} • K${escapeHtml(s.group || '-')}</p>
+                            ${timeBadge}
                         </div>
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
                             res.hasRubric ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'
@@ -1578,6 +1616,13 @@
 
             document.getElementById('gradingStudentName').textContent = stu.name;
             document.getElementById('gradingStudentMeta').textContent = `${stu.matric} • Kelas ${stu.className} • ${formatGroupLabel(stu.group)} • Latihan Amali ${amali}`;
+            const lastSavedEl = document.getElementById('gradingLastSaved');
+            lastSavedEl.textContent = currentDraftGrade.updatedAt
+                ? `Terakhir disimpan (Amali ${amali}): ${formatDateTime(currentDraftGrade.updatedAt)}`
+                : `Amali ${amali}: Belum disimpan`;
+            lastSavedEl.className = currentDraftGrade.updatedAt
+                ? 'text-[11px] font-semibold text-emerald-700 mt-1'
+                : 'text-[11px] font-medium text-slate-400 mt-1';
             document.getElementById('gradingNotesInput').value = currentDraftGrade.notes || '';
 
             // Rubrik 1
@@ -1751,6 +1796,9 @@
                                 <label class="text-xs font-bold text-slate-700">Markah Laporan (0–20)</label>
                                 <span class="text-xs font-extrabold ${hasScore ? 'text-emerald-600' : 'text-slate-400'}">${hasScore ? rep.mark + ' / 20' : 'Belum diisi'}</span>
                             </div>
+                            <p class="text-[10px] ${rep.updatedAt ? 'text-emerald-700 font-semibold' : 'text-slate-400'}">
+                                ${rep.updatedAt ? 'Disimpan: ' + escapeHtml(formatDateTime(rep.updatedAt)) : 'Belum disimpan'}
+                            </p>
                             <input type="number" step="0.5" min="0" max="20" data-score="${g}" value="${hasScore ? rep.mark : ''}" placeholder="0 hingga 20" class="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 ring-theme-500">
                             <input type="text" data-notes="${g}" value="${escapeHtml(rep.notes || '')}" placeholder="Catatan laporan (pilihan)" class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white outline-none">
                         </div>
@@ -2035,18 +2083,29 @@
 
             const tbody = document.getElementById('studentListTableBody');
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">Tiada rekod pelajar ditemui.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-xs text-slate-400">Tiada rekod pelajar ditemui.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = filtered.map(s => {
                 const stats = calculateStudentStats(s);
+                const labBadges = Array.from({ length: TOTAL_LABS }, (_, idx) => {
+                    const a = idx + 1;
+                    const r = calculateLabScore(s.grades[String(a)], s.className, a, s.group);
+                    const tip = r.graded
+                        ? `Amali ${a}: ${r.total100}/100 (${formatDateTime(r.updatedAt)})`
+                        : `Amali ${a}: Belum dinilai`;
+                    return `<span title="${escapeHtml(tip)}" class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                        r.graded ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-400'
+                    }">A${a}:${r.graded ? r.total100 : '-'}</span>`;
+                }).join(' ');
                 return `
                     <tr class="hover:bg-slate-50/80 transition">
                         <td class="py-3 px-4 font-mono font-bold text-slate-800 whitespace-nowrap">${escapeHtml(s.matric)}</td>
                         <td class="py-3 px-3 font-bold text-slate-900">${escapeHtml(s.name)}</td>
                         <td class="py-3 px-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-theme-100 text-theme-700">${escapeHtml(s.className)}</span></td>
                         <td class="py-3 px-3 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">${escapeHtml(formatGroupLabel(s.group))}</span></td>
+                        <td class="py-3 px-3 text-center"><div class="flex flex-wrap justify-center gap-1">${labBadges}</div></td>
                         <td class="py-3 px-3 text-center font-extrabold ${stats.avg !== null ? 'text-slate-900' : 'text-slate-300'}">${stats.avg !== null ? stats.avg + ' / 100' : '-'}</td>
                         <td class="py-3 px-4 text-right whitespace-nowrap">
                             <button type="button" data-del="${escapeHtml(s.matric)}" class="del-stu-btn px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
@@ -2289,11 +2348,12 @@
                 row[`A${i} R2 (/40)`] = res.hasR2 ? res.r2Total : '';
                 row[`A${i} Laporan (/20)`] = res.hasReport ? res.reportMark : '';
                 row[`A${i} Jumlah (/100)`] = res.graded ? res.total100 : '';
+                row[`A${i} Masa`] = res.updatedAt ? formatDateTime(res.updatedAt) : '';
             }
             row['Purata'] = stats.avg !== null ? stats.avg : '';
             row['Min'] = stats.min !== null ? stats.min : '';
             row['Maks'] = stats.max !== null ? stats.max : '';
-            row['Tarikh & Masa'] = timestamp;
+            row['Tarikh & Masa Eksport'] = timestamp;
             return row;
         }
 

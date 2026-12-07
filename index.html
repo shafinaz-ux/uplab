@@ -103,13 +103,13 @@
             <div class="flex items-center gap-2 shrink-0">
                 <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">
                     <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
-                    <span>Menyambung...</span>
+                    <span>Menyegerak...</span>
                 </span>
                 <button type="button" id="syncBtn" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
-                    <span class="hidden sm:inline">Segerak</span>
+                    <span class="hidden sm:inline">Segerak Data</span>
                 </button>
                 <button type="button" id="headerLogoutBtn" class="hidden px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
                     Log Keluar
@@ -140,75 +140,59 @@
                     </div>
                 </div>
 
-                <!-- PANEL PELAJAR (Sub-mod: Log Masuk & Daftar Baharu) -->
+                <!-- PANEL PELAJAR (Ringkas: Daftar Pelajar & Semak Markah) -->
                 <div id="studentAuthPanel" class="p-6 sm:p-7 space-y-5">
                     <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/80">
-                        <button type="button" id="stuSubLoginBtn" class="py-1.5 rounded-lg text-xs font-bold bg-theme-600 text-white shadow-xs transition">
-                            Log Masuk
+                        <button type="button" id="stuSubCheckBtn" class="py-1.5 rounded-lg text-xs font-bold bg-theme-600 text-white shadow-xs transition">
+                            Semak Markah
                         </button>
                         <button type="button" id="stuSubRegisterBtn" class="py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-                            Daftar Baharu
+                            Daftar Pelajar
                         </button>
                     </div>
 
-                    <!-- Borang Log Masuk Pelajar -->
-                    <form id="studentLoginForm" class="space-y-4">
+                    <!-- Sub-tab 1: Semak Markah (No. Kad Matrik sahaja) -->
+                    <form id="studentCheckForm" class="space-y-4">
                         <div>
-                            <label for="stuLoginMatric" class="block text-xs font-bold text-slate-700 mb-1.5">No. Matrik</label>
-                            <input type="text" id="stuLoginMatric" required autocomplete="username" placeholder="Contoh: 01DDT24F1001" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 uppercase focus:ring-2 ring-theme-500 outline-none">
+                            <label for="stuCheckMatric" class="block text-xs font-bold text-slate-700 mb-1.5">No. Kad Matrik</label>
+                            <input type="text" id="stuCheckMatric" required autocomplete="off" placeholder="Contoh: 01DDT24F1001" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 uppercase focus:ring-2 ring-theme-500 outline-none">
                         </div>
-                        <div>
-                            <div class="flex items-center justify-between mb-1.5">
-                                <label for="stuLoginPassword" class="block text-xs font-bold text-slate-700">Kata Laluan</label>
-                                <button type="button" id="openForgotPassBtn" class="text-[11px] font-semibold text-theme-600 hover:text-theme-700">
-                                    Lupa Kata Laluan?
-                                </button>
-                            </div>
-                            <input type="password" id="stuLoginPassword" required autocomplete="current-password" placeholder="Masukkan kata laluan anda" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 ring-theme-500 outline-none">
-                        </div>
-                        <button type="submit" id="stuLoginSubmitBtn" class="w-full py-2.5 rounded-xl bg-theme-600 hover:bg-theme-700 text-white text-sm font-bold shadow-sm transition">
-                            Log Masuk Pelajar
+                        <p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+                            Masukkan No. Kad Matrik yang telah didaftarkan untuk menyemak markah individu anda bagi Amali 1 – 6.
+                        </p>
+                        <button type="submit" id="stuCheckSubmitBtn" class="w-full py-2.5 rounded-xl bg-theme-600 hover:bg-theme-700 text-white text-sm font-bold shadow-sm transition">
+                            Semak Markah Saya
                         </button>
                     </form>
 
-                    <!-- Borang Daftar Baharu Pelajar -->
+                    <!-- Sub-tab 2: Daftar Pelajar (4 medan sahaja) -->
                     <form id="studentRegisterForm" class="hidden space-y-3.5">
                         <div>
-                            <label for="stuRegMatric" class="block text-xs font-bold text-slate-700 mb-1">No. Matrik (Unik ID)</label>
+                            <label for="stuRegMatric" class="block text-xs font-bold text-slate-700 mb-1">No. Kad Matrik (Unik ID)</label>
                             <input type="text" id="stuRegMatric" required autocomplete="off" placeholder="Contoh: 01DDT24F1001" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 uppercase focus:ring-2 ring-theme-500 outline-none">
                         </div>
                         <div>
                             <label for="stuRegName" class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh</label>
-                            <input type="text" id="stuRegName" required placeholder="Masukkan nama penuh anda" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 ring-theme-500 outline-none">
+                            <input type="text" id="stuRegName" required autocomplete="off" placeholder="Masukkan nama penuh anda" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 uppercase focus:ring-2 ring-theme-500 outline-none">
                         </div>
                         <div>
-                            <label for="stuRegEmail" class="block text-xs font-bold text-slate-700 mb-1">Emel Pelajar (Untuk peringatan kata laluan)</label>
-                            <input type="email" id="stuRegEmail" required placeholder="contoh@student.edu.my" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 ring-theme-500 outline-none">
+                            <label for="stuRegClass" class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
+                            <select id="stuRegClass" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:ring-2 ring-theme-500 outline-none"></select>
                         </div>
                         <div>
-                            <label for="stuRegPassword" class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan</label>
-                            <input type="password" id="stuRegPassword" required minlength="4" placeholder="Minimum 4 aksara" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 ring-theme-500 outline-none">
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label for="stuRegClass" class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
-                                <select id="stuRegClass" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:ring-2 ring-theme-500 outline-none"></select>
-                            </div>
-                            <div>
-                                <label for="stuRegGroup" class="block text-xs font-bold text-slate-700 mb-1">No. Kumpulan</label>
-                                <select id="stuRegGroup" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:ring-2 ring-theme-500 outline-none"></select>
-                            </div>
+                            <label for="stuRegGroup" class="block text-xs font-bold text-slate-700 mb-1">No. Kumpulan</label>
+                            <select id="stuRegGroup" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:ring-2 ring-theme-500 outline-none"></select>
                         </div>
                         <p id="stuGroupHint" class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
-                            Daftar sekali sahaja. Kumpulan yang dipilih digunakan untuk kesemua 6 Latihan Amali.
+                            Daftar sekali sahaja. Kumpulan yang penuh tidak boleh dipilih.
                         </p>
                         <button type="submit" id="stuRegSubmitBtn" class="w-full py-2.5 rounded-xl bg-theme-600 hover:bg-theme-700 text-white text-sm font-bold shadow-sm transition">
-                            Daftar Akaun Pelajar
+                            Daftar Pelajar
                         </button>
                     </form>
                 </div>
 
-                <!-- PANEL PENSYARAH (Tiada Kata Laluan dalam HTML) -->
+                <!-- PANEL PENSYARAH (Semakan Kata Laluan di Pelayan Apps Script Sahaja) -->
                 <form id="lecturerLoginForm" class="hidden p-6 sm:p-7 space-y-4">
                     <div>
                         <label for="lecPassword" class="block text-xs font-bold text-slate-700 mb-1.5">Kata Laluan Pensyarah</label>
@@ -232,12 +216,11 @@
                         <span id="stuProfileClass" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-theme-100 text-theme-700">-</span>
                         <span id="stuProfileGroup" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">-</span>
                     </div>
-                    <p id="stuProfileEmail" class="text-xs text-slate-500 font-medium">-</p>
-                    <p class="text-[11px] text-slate-400">Paparan markah individu anda sahaja bagi Amali 1 hingga Amali 6 (Rubrik 1: 40% + Rubrik 2: 40% + Laporan Kumpulan: 20%).</p>
+                    <p class="text-[11px] text-slate-500">Paparan markah individu anda sahaja bagi Amali 1 hingga Amali 6 (Rubrik 1: 40% + Rubrik 2: 40% + Laporan Kumpulan: 20%).</p>
                 </div>
 
                 <div class="text-right px-4 py-2.5 rounded-xl bg-theme-50 border border-theme-200 shrink-0">
-                    <span class="block text-[10px] font-bold uppercase text-theme-700">Purata Markah Saya</span>
+                    <span class="block text-[10px] font-bold uppercase text-theme-700">Purata Keseluruhan</span>
                     <span id="stuProfileAvg" class="text-xl font-extrabold text-theme-700">-</span>
                 </div>
             </div>
@@ -273,7 +256,7 @@
                 </div>
             </div>
 
-            <!-- 4 Kad KPI Utama (Dengan Bilangan Pelajar & Pecahan Kelas yang Jelas) -->
+            <!-- 4 Kad KPI Utama -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jumlah Pelajar Berdaftar</p>
@@ -281,9 +264,9 @@
                     <div id="kpiClassBreakdown" class="flex flex-wrap gap-1.5 mt-2"></div>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Bilangan Kumpulan Aktif</p>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kumpulan Aktif</p>
                     <p id="kpiActiveGroups" class="text-2xl font-extrabold text-theme-600 mt-1">0 <span class="text-xs font-semibold text-slate-400">kumpulan</span></p>
-                    <p id="kpiGroupSub" class="text-[11px] text-slate-500 mt-1.5">Merentas semua kelas berdaftar</p>
+                    <p id="kpiGroupLimitsSub" class="text-[11px] text-slate-500 mt-1.5">Had ahli: 2–4 orang | Maks 10 kump/kelas</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Kemajuan Pemarkahan</p>
@@ -299,8 +282,8 @@
 
             <!-- 5 Tab Navigasi Pensyarah -->
             <div class="flex flex-wrap p-1.5 rounded-2xl bg-slate-200/70 gap-1">
-                <button type="button" data-lec-tab="students" class="lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-theme-700 shadow-sm transition">
-                    Senarai Pelajar &amp; Rubrik (80%)
+                <button type="button" data-lec-tab="rubric" class="lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-theme-700 shadow-sm transition">
+                    Pemarkahan Rubrik (80%)
                 </button>
                 <button type="button" data-lec-tab="reports" class="lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
                     Markah Laporan (20%)
@@ -308,25 +291,34 @@
                 <button type="button" data-lec-tab="analytics" class="lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
                     Dashboard Pencapaian
                 </button>
-                <button type="button" data-lec-tab="classes" class="lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-                    Tetapan Kelas
+                <button type="button" data-lec-tab="students" class="lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                    Senarai Pelajar
                 </button>
-                <button type="button" data-lec-tab="portal" class="lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-                    Tema, Logo &amp; Kata Laluan
+                <button type="button" data-lec-tab="settings" class="lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                    Tetapan
                 </button>
             </div>
 
-            <!-- TAB 1: SENARAI PELAJAR & RUBRIK (80%) -->
-            <div id="tabPanel-students" class="space-y-4 fade-in">
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                        <h3 id="studentListHeader" class="text-sm font-extrabold text-slate-900 whitespace-nowrap">Senarai Pelajar (0 pelajar)</h3>
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                            <input type="text" id="lecSearchInput" placeholder="Cari nama, no. matrik, emel..." class="px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 ring-theme-500 outline-none sm:w-60">
-                            <select id="lecClassFilter" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:ring-2 ring-theme-500 outline-none">
-                                <option value="ALL">Semua Kelas</option>
-                            </select>
-                        </div>
+            <!-- TAB 1: PEMARKAHAN RUBRIK (80%) -->
+            <div id="tabPanel-rubric" class="space-y-4 fade-in">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <h3 id="rubricHeaderCount" class="text-sm font-extrabold text-slate-900">Pemarkahan Rubrik (0 pelajar)</h3>
+                        <p class="text-[11px] text-slate-500">Tapis mengikut Kelas, Amali, atau Kumpulan, kemudian klik "Isi Rubrik" untuk memasukkan markah.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input type="text" id="rubricSearchInput" placeholder="Cari nama, matrik, atau K1..." class="px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 ring-theme-500 outline-none sm:w-52">
+                        <select id="rubricClassFilter" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:ring-2 ring-theme-500 outline-none">
+                            <option value="ALL">Semua Kelas</option>
+                        </select>
+                        <select id="rubricAmaliFilter" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:ring-2 ring-theme-500 outline-none">
+                            <option value="1">Latihan Amali 1</option>
+                            <option value="2">Latihan Amali 2</option>
+                            <option value="3">Latihan Amali 3</option>
+                            <option value="4">Latihan Amali 4</option>
+                            <option value="5">Latihan Amali 5</option>
+                            <option value="6">Latihan Amali 6</option>
+                        </select>
                     </div>
                 </div>
 
@@ -336,19 +328,16 @@
                             <thead>
                                 <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                                     <th class="py-3.5 px-4">No. Matrik</th>
-                                    <th class="py-3.5 px-3">Nama &amp; Emel</th>
+                                    <th class="py-3.5 px-3">Nama Penuh</th>
                                     <th class="py-3.5 px-3 text-center">Kelas &amp; Kump</th>
-                                    <th class="py-3.5 px-2 text-center">A1 (/100)</th>
-                                    <th class="py-3.5 px-2 text-center">A2 (/100)</th>
-                                    <th class="py-3.5 px-2 text-center">A3 (/100)</th>
-                                    <th class="py-3.5 px-2 text-center">A4 (/100)</th>
-                                    <th class="py-3.5 px-2 text-center">A5 (/100)</th>
-                                    <th class="py-3.5 px-2 text-center">A6 (/100)</th>
-                                    <th class="py-3.5 px-3 text-center">Purata</th>
+                                    <th class="py-3.5 px-3 text-center">Rubrik 1 (/40)</th>
+                                    <th class="py-3.5 px-3 text-center">Rubrik 2 (/40)</th>
+                                    <th class="py-3.5 px-3 text-center">Laporan (/20)</th>
+                                    <th class="py-3.5 px-3 text-center">Jumlah (/100)</th>
                                     <th class="py-3.5 px-4 text-right">Tindakan</th>
                                 </tr>
                             </thead>
-                            <tbody id="lecturerTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                            <tbody id="rubricTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
                         </table>
                     </div>
                 </div>
@@ -361,8 +350,8 @@
                         <h3 class="text-base font-bold text-slate-900">Markah Laporan Amali Kumpulan (20%)</h3>
                         <p class="text-xs text-slate-500 mt-0.5">Markah laporan (0–20) dikongsi secara automatik oleh semua ahli dalam kumpulan tersebut.</p>
                     </div>
-                    <div class="flex items-center gap-2.5 shrink-0">
-                        <label for="reportClassFilter" class="text-xs font-semibold text-slate-600">Pilih Kelas:</label>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <label for="reportClassFilter" class="text-xs font-semibold text-slate-600">Kelas:</label>
                         <select id="reportClassFilter" class="px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-300 bg-white focus:ring-2 ring-theme-500 outline-none"></select>
                     </div>
                 </div>
@@ -375,8 +364,8 @@
             <div id="tabPanel-analytics" class="hidden space-y-5 fade-in">
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h3 class="text-base font-bold text-slate-900">Analisis Pencapaian Pelajar</h3>
-                        <p class="text-xs text-slate-500">Purata mengikut Amali 1–6, perbandingan kelas, taburan tahap, dan senarai prestasi pelajar.</p>
+                        <h3 class="text-base font-bold text-slate-900">Dashboard Pencapaian</h3>
+                        <p class="text-xs text-slate-500">Perbandingan purata mengikut kelas, prestasi Amali 1 – 6, dan status saiz kumpulan.</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <label for="analyticsClassFilter" class="text-xs font-semibold text-slate-600">Skop Kelas:</label>
@@ -386,168 +375,158 @@
                     </div>
                 </div>
 
+                <!-- Perbandingan Purata Markah Mengikut Kelas -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <h4 class="text-sm font-bold text-slate-800 mb-4">Perbandingan Purata Markah Mengikut Kelas</h4>
+                    <div id="analyticsClassBars" class="space-y-3"></div>
+                </div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                        <h4 class="text-sm font-bold text-slate-800 mb-4">Purata Markah Mengikut Amali (A1 – A6)</h4>
+                        <h4 class="text-sm font-bold text-slate-800 mb-4">Prestasi Purata Mengikut Amali (A1 – A6)</h4>
                         <div id="analyticsAmaliBars" class="space-y-3"></div>
                     </div>
                     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                        <h4 class="text-sm font-bold text-slate-800 mb-4">Taburan Tahap Pencapaian</h4>
-                        <div id="analyticsTierBars" class="space-y-3"></div>
+                        <h4 class="text-sm font-bold text-slate-800 mb-4">Ringkasan Status Saiz Kumpulan</h4>
+                        <div id="analyticsGroupStatus" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: SENARAI PELAJAR -->
+            <div id="tabPanel-students" class="hidden space-y-4 fade-in">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h3 id="studentListHeader" class="text-sm font-extrabold text-slate-900 whitespace-nowrap">Senarai Pelajar (0 pelajar)</h3>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input type="text" id="stuListSearchInput" placeholder="Cari nama atau no. matrik..." class="px-3.5 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 ring-theme-500 outline-none sm:w-56">
+                        <select id="stuListClassFilter" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white focus:ring-2 ring-theme-500 outline-none">
+                            <option value="ALL">Semua Kelas</option>
+                        </select>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                    <h4 class="text-sm font-bold text-slate-800 mb-4">Perbandingan Mengikut Kelas (Berserta Bilangan Pelajar)</h4>
-                    <div id="analyticsClassCompare" class="space-y-3"></div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3.5 px-4">No. Matrik</th>
+                                    <th class="py-3.5 px-3">Nama Penuh</th>
+                                    <th class="py-3.5 px-3 text-center">Kelas</th>
+                                    <th class="py-3.5 px-3 text-center">Kumpulan</th>
+                                    <th class="py-3.5 px-3 text-center">Purata (/100)</th>
+                                    <th class="py-3.5 px-3 text-center">Kemaskini</th>
+                                    <th class="py-3.5 px-4 text-right">Tindakan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentListTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
                 </div>
+            </div>
 
+            <!-- TAB 5: TETAPAN -->
+            <div id="tabPanel-settings" class="hidden space-y-5 fade-in">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                        <h4 class="text-sm font-bold text-emerald-700 mb-3">Top 5 Pelajar Cemerlang</h4>
-                        <div id="analyticsTopStudents" class="space-y-2"></div>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                        <h4 class="text-sm font-bold text-rose-700 mb-3">Pelajar Perlu Bimbingan (&lt; 50/100 atau Belum Dinilai)</h4>
-                        <div id="analyticsNeedAttention" class="space-y-2"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 4: TETAPAN KELAS -->
-            <div id="tabPanel-classes" class="hidden fade-in">
-                <form id="classSettingsForm" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm max-w-2xl space-y-5">
-                    <div>
-                        <h3 class="text-base font-extrabold text-slate-900">Tetapan Kelas &amp; Had Kumpulan</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Tambah atau padam kelas, serta tetapkan bilangan kumpulan dan had ahli setiap kumpulan.</p>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-2">Senarai Kelas &amp; Bilangan Pelajar Semasa</label>
-                        <div id="classListEditor" class="space-y-2 mb-3"></div>
-                        <div class="flex gap-2">
-                            <input type="text" id="newClassNameInput" placeholder="Tambah kelas baharu (cth: DDT4C)" class="flex-1 px-3.5 py-2 text-xs uppercase rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
-                            <button type="button" id="addClassBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">+ Tambah Kelas</button>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-3 border-t border-slate-100">
+                    <!-- Kad 1: Tetapan Kelas, Kumpulan & Identiti -->
+                    <form id="generalSettingsForm" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
                         <div>
-                            <label for="setMaxGroups" class="block text-xs font-bold text-slate-700 mb-1">Bil. Kumpulan / Kelas</label>
-                            <input type="number" id="setMaxGroups" min="1" max="30" required class="w-full px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-300 outline-none">
+                            <h3 class="text-base font-extrabold text-slate-900">Tetapan Kelas &amp; Kumpulan</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Tetapkan senarai kelas, bilangan kumpulan setiap kelas, serta had minimum dan maksimum ahli kumpulan.</p>
                         </div>
+
+                        <!-- Senarai Kelas -->
                         <div>
-                            <label for="setMinMembers" class="block text-xs font-bold text-slate-700 mb-1">Min. Ahli / Kumpulan</label>
-                            <input type="number" id="setMinMembers" min="1" max="10" required class="w-full px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-300 outline-none">
-                        </div>
-                        <div>
-                            <label for="setMaxMembers" class="block text-xs font-bold text-slate-700 mb-1">Maks. Ahli / Kumpulan</label>
-                            <input type="number" id="setMaxMembers" min="1" max="10" required class="w-full px-3.5 py-2 text-xs font-bold rounded-xl border border-slate-300 outline-none">
-                        </div>
-                    </div>
-
-                    <div class="flex justify-end pt-2">
-                        <button type="submit" id="saveClassSettingsBtn" class="px-5 py-2.5 rounded-xl bg-theme-600 hover:bg-theme-700 text-white text-xs font-bold shadow-sm transition">
-                            Simpan Tetapan Kelas
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- TAB 5: TEMA, LOGO & KATA LALUAN -->
-            <div id="tabPanel-portal" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5 fade-in">
-                <!-- Identiti, Tema & Logo -->
-                <form id="portalBrandingForm" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-                    <div>
-                        <h3 class="text-base font-extrabold text-slate-900">Identiti, Tema &amp; Logo Portal</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Ubah tajuk, sub-tajuk kursus, warna tema, dan logo institusi.</p>
-                    </div>
-
-                    <div>
-                        <label for="setPortalTitle" class="block text-xs font-bold text-slate-700 mb-1">Tajuk Portal</label>
-                        <input type="text" id="setPortalTitle" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
-                    </div>
-                    <div>
-                        <label for="setCourseName" class="block text-xs font-bold text-slate-700 mb-1">Sub-tajuk / Nama Kursus</label>
-                        <input type="text" id="setCourseName" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-2">Warna Tema</label>
-                        <div id="themePalette" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
-                    </div>
-
-                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-                        <label class="block text-xs font-bold text-slate-700">Logo Institusi / Kursus</label>
-                        <div class="flex items-center gap-3">
-                            <div id="logoPreviewBox" class="w-12 h-12 rounded-xl bg-theme-600 text-white flex items-center justify-center overflow-hidden shrink-0"></div>
-                            <div class="flex-1 space-y-1.5">
-                                <input type="file" id="logoFileInput" accept="image/*" class="block w-full text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-white file:text-slate-700 hover:file:bg-slate-100">
-                                <input type="url" id="logoUrlInput" placeholder="Atau tampal pautan URL gambar logo..." class="w-full px-2.5 py-1.5 text-[11px] rounded-lg border border-slate-300 bg-white outline-none">
+                            <label class="block text-xs font-bold text-slate-700 mb-2">Senarai Kelas</label>
+                            <div id="classListEditor" class="space-y-2 mb-3"></div>
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="newClassNameInput" placeholder="Nama kelas baharu (cth: DDT4C)" class="flex-1 px-3 py-2 text-xs uppercase rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
+                                <button type="button" id="addClassBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">+ Tambah Kelas</button>
                             </div>
                         </div>
-                        <button type="button" id="resetLogoBtn" class="text-[11px] font-semibold text-rose-600 hover:text-rose-700">Guna Semula Logo Lalai</button>
-                    </div>
 
-                    <div class="flex justify-end pt-1">
-                        <button type="submit" id="saveBrandingBtn" class="px-5 py-2.5 rounded-xl bg-theme-600 hover:bg-theme-700 text-white text-xs font-bold shadow-sm transition">
-                            Simpan Tema &amp; Logo
-                        </button>
-                    </div>
-                </form>
+                        <!-- Tetapan Kumpulan -->
+                        <div class="pt-3 border-t border-slate-100 space-y-3">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Tetapan Kumpulan</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label for="setMaxGroups" class="block text-xs font-bold text-slate-700 mb-1">Bil. Kumpulan / Kelas</label>
+                                    <input type="number" id="setMaxGroups" min="1" max="50" required class="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
+                                </div>
+                                <div>
+                                    <label for="setMinMembers" class="block text-xs font-bold text-slate-700 mb-1">Min. Ahli / Kumpulan</label>
+                                    <input type="number" id="setMinMembers" min="1" max="20" required class="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
+                                </div>
+                                <div>
+                                    <label for="setMaxMembers" class="block text-xs font-bold text-slate-700 mb-1">Maks. Ahli / Kumpulan</label>
+                                    <input type="number" id="setMaxMembers" min="1" max="20" required class="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
+                                </div>
+                            </div>
+                        </div>
 
-                <!-- Tukar Kata Laluan Pensyarah -->
-                <form id="changePasswordForm" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 h-fit">
-                    <div>
-                        <h3 class="text-base font-extrabold text-slate-900">Tukar Kata Laluan Pensyarah</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Kata laluan disahkan dan disimpan secara selamat di pelayan Google Apps Script.</p>
-                    </div>
+                        <!-- Tema & Identiti -->
+                        <div class="pt-3 border-t border-slate-100 space-y-3">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Tema &amp; Identiti Portal</h4>
+                            <div>
+                                <label for="setPortalTitle" class="block text-xs font-bold text-slate-700 mb-1">Tajuk Portal</label>
+                                <input type="text" id="setPortalTitle" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
+                            </div>
+                            <div>
+                                <label for="setCourseName" class="block text-xs font-bold text-slate-700 mb-1">Subtajuk / Nama Kursus</label>
+                                <input type="text" id="setCourseName" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">Warna Tema</label>
+                                <div id="themePalette" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+                            </div>
+                            <div>
+                                <label for="logoUrlInput" class="block text-xs font-bold text-slate-700 mb-1">URL Logo (Pilihan)</label>
+                                <div class="flex items-center gap-2">
+                                    <div id="logoPreviewBox" class="w-10 h-10 rounded-xl bg-theme-600 text-white flex items-center justify-center overflow-hidden shrink-0"></div>
+                                    <input type="url" id="logoUrlInput" placeholder="https://contoh.com/logo.png" class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white outline-none">
+                                </div>
+                            </div>
+                        </div>
 
-                    <div>
-                        <label for="oldPassInput" class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan Semasa</label>
-                        <input type="password" id="oldPassInput" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
-                    </div>
-                    <div>
-                        <label for="newPassInput" class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan Baharu</label>
-                        <input type="password" id="newPassInput" required minlength="4" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
-                    </div>
-                    <div>
-                        <label for="confirmPassInput" class="block text-xs font-bold text-slate-700 mb-1">Sahkan Kata Laluan Baharu</label>
-                        <input type="password" id="confirmPassInput" required minlength="4" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
-                    </div>
+                        <div class="flex justify-end pt-2">
+                            <button type="submit" id="saveAllSettingsBtn" class="px-5 py-2.5 rounded-xl bg-theme-600 hover:bg-theme-700 text-white text-xs font-bold shadow-sm transition">
+                                Simpan Tetapan
+                            </button>
+                        </div>
+                    </form>
 
-                    <div class="flex justify-end pt-1">
-                        <button type="submit" id="changePassSubmitBtn" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition">
-                            Kemaskini Kata Laluan
-                        </button>
-                    </div>
-                </form>
+                    <!-- Kad 2: Tukar Kata Laluan Pensyarah -->
+                    <form id="changePasswordForm" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4 h-fit">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">Tukar Kata Laluan Pensyarah</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Kata laluan disahkan dan disimpan di pelayan Google Apps Script (tiada kata laluan disimpan dalam kod HTML).</p>
+                        </div>
+
+                        <div>
+                            <label for="oldPassInput" class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan Semasa</label>
+                            <input type="password" id="oldPassInput" required class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
+                        </div>
+                        <div>
+                            <label for="newPassInput" class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan Baharu</label>
+                            <input type="password" id="newPassInput" required minlength="4" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
+                        </div>
+                        <div>
+                            <label for="confirmPassInput" class="block text-xs font-bold text-slate-700 mb-1">Sahkan Kata Laluan Baharu</label>
+                            <input type="password" id="confirmPassInput" required minlength="4" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-300 outline-none focus:ring-2 ring-theme-500">
+                        </div>
+
+                        <div class="flex justify-end pt-1">
+                            <button type="submit" id="changePassSubmitBtn" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-sm transition">
+                                Kemaskini Kata Laluan
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- ==================== MODAL 1: LUPA KATA LALUAN PELAJAR ==================== -->
-    <div id="forgotPassModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-        <form id="forgotPassForm" class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-sm p-6 space-y-4 fade-in">
-            <div class="flex items-start justify-between gap-3">
-                <div>
-                    <h3 class="text-base font-extrabold text-slate-900">Lupa Kata Laluan?</h3>
-                    <p class="text-xs text-slate-500 mt-1">Masukkan No. Matrik anda. Sistem akan menghantar kata laluan ke emel yang telah didaftarkan.</p>
-                </div>
-                <button type="button" onclick="closeModal('forgotPassModal')" class="w-7 h-7 rounded-full hover:bg-slate-100 text-slate-500 flex items-center justify-center font-bold">&times;</button>
-            </div>
-            <div>
-                <label for="forgotMatricInput" class="block text-xs font-bold text-slate-700 mb-1.5">No. Matrik</label>
-                <input type="text" id="forgotMatricInput" required placeholder="Contoh: 01DDT24F1001" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 uppercase focus:ring-2 ring-theme-500 outline-none">
-            </div>
-            <div class="flex items-center justify-end gap-2 pt-1">
-                <button type="button" onclick="closeModal('forgotPassModal')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700">Batal</button>
-                <button type="submit" id="forgotPassSubmitBtn" class="px-4 py-2 rounded-xl bg-theme-600 hover:bg-theme-700 text-white text-xs font-bold shadow-sm">Hantar ke Emel</button>
-            </div>
-        </form>
-    </div>
-
-    <!-- ==================== MODAL 2: PENILAIAN RUBRIK (80%) ==================== -->
+    <!-- ==================== MODAL 1: PENILAIAN RUBRIK (80%) ==================== -->
     <div id="gradeModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
         <form id="gradeForm" class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden fade-in">
             <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50/70">
@@ -623,7 +602,7 @@
         </form>
     </div>
 
-    <!-- ==================== MODAL 3: PENGESAHAN PADAM PELAJAR ==================== -->
+    <!-- ==================== MODAL 2: PENGESAHAN PADAM PELAJAR ==================== -->
     <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-sm p-6 text-center space-y-4 fade-in">
             <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 mx-auto flex items-center justify-center">
@@ -649,13 +628,12 @@
     <script>
         /**
          * ==================== KONFIGURASI BACKEND & PEMALAR ====================
-         * TIADA sebarang kata laluan pensyarah disimpan di dalam fail HTML ini.
+         * TIADA kata laluan pensyarah disimpan di dalam fail HTML/JS ini.
          */
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNpCNa4-_aAueAaWYFcIH-oiokFHqEOQY9zb3lckJzdpvTKD76yDfKM5tZxf8CXZI/exec';
-        const GOOGLE_SHEETS_URL = 'https://docs.google.com/spreadsheets/d/17nPJqN6bGWRmxCc9NhTp6CpJiPZ0Znln-g0NR7rLLuo/edit?usp=sharing';
+        const GOOGLE_SHEET_URL  = 'https://docs.google.com/spreadsheets/d/17nPJqN6bGWRmxCc9NhTp6CpJiPZ0Znln-g0NR7rLLuo/edit?usp=sharing';
 
-        const LOCAL_CACHE_KEY = 'portalAmaliCache_v5';
-        const SESSION_LEC_KEY = 'portalAmaliLecPass';
+        const LOCAL_CACHE_KEY = 'portalAmaliCache_v7';
         const TOTAL_LABS = 6;
 
         const THEME_OPTIONS = [
@@ -674,15 +652,7 @@
             </svg>
         `;
 
-        const R1_SCALE_LABELS = {
-            1: 'Unsatisfactory',
-            2: 'Fair',
-            3: 'Good',
-            4: 'Very Good',
-            5: 'Excellent'
-        };
-
-        // Rubrik 1 (40% - Hijau): 4 aspek dinilai 1-5 (jumlah /20 * 2 = /40)
+        // Rubrik 1 (40%): 4 kriteria (0-5 setiap satu, x2 = /40)
         const RUBRIC_1_ASPECTS = [
             'Ability to generate a new project based on a microprocessor using assembler simulator',
             'Ability to build targets and solve error',
@@ -690,7 +660,7 @@
             'Ability to use the simulator to manipulate ARM processor'
         ];
 
-        // Rubrik 2 (40% - Rose): 4 aspek berwajaran dinilai 1-5 (jumlah /40)
+        // Rubrik 2 (40%): 4 kriteria berwajaran [2, 2, 3, 1] (0-5 setiap satu = /40)
         const RUBRIC_2_ASPECTS = [
             { label: 'Ability to identify problem statement of the task', weight: 2 },
             { label: 'Ability to produce using inline Assembler to perform task', weight: 2 },
@@ -707,17 +677,18 @@
             theme: 'indigo',
             logoUrl: '',
             classes: ['DDT4A', 'DDT4B'],
-            maxGroups: 8,
+            maxGroups: 10,
             minMembers: 2,
             maxMembers: 4
         };
 
-        let students = []; // [{ matric, name, email, password, className, group, grades: { "1": { r1:[4], r2:[4], date, time, remark } } }]
+        let students = []; // [{ matric, name, className, group, grades, updatedAt }]
         let reports = {};  // { "DDT4A|1|K1": { className, amali, group, mark, notes, updatedAt } }
 
+        // Kata laluan sesi pensyarah disimpan dalam memori JS sahaja
         let lecturerSessionPassword = '';
         let currentUser = null; // { role: 'student', matric } | { role: 'lecturer' }
-        let activeLecturerTab = 'students';
+        let activeLecturerTab = 'rubric';
         let activeReportLab = 1;
         let activeGradeLab = 1;
         let gradingStudentRef = null;
@@ -725,7 +696,6 @@
         let pendingDeleteMatric = null;
         let draftClasses = [];
         let draftTheme = 'indigo';
-        let draftLogoUrl = '';
 
         /**
          * ==================== FUNGSI BANTUAN ====================
@@ -760,6 +730,17 @@
             const t = timeStr || '';
             if (d && t) return `${d}, ${t}`;
             return d || t || '-';
+        }
+
+        function formatIsoDate(iso) {
+            if (!iso) return '-';
+            try {
+                const d = new Date(iso);
+                if (isNaN(d.getTime())) return String(iso);
+                return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            } catch (e) {
+                return '-';
+            }
         }
 
         function showToast(msg, type = 'info') {
@@ -799,13 +780,36 @@
                 badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span><span>${escapeHtml(label || 'Menyegerak...')}</span>`;
             } else {
                 badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${escapeHtml(label || 'Mod Luar Talian / Demo')}</span>`;
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>${escapeHtml(label || 'Mod Luar Talian')}</span>`;
             }
         }
 
         /**
          * ==================== PENORMALAN DATA & SIMPANAN TEMPATAN ====================
          */
+        function normalizeClasses(rawClasses) {
+            if (!Array.isArray(rawClasses) || rawClasses.length === 0) {
+                return ['DDT4A', 'DDT4B'];
+            }
+            const seen = new Set();
+            const result = [];
+            rawClasses.forEach(item => {
+                const name = typeof item === 'string'
+                    ? item.trim().toUpperCase()
+                    : String(item?.name || '').trim().toUpperCase();
+                if (name && !seen.has(name)) {
+                    seen.add(name);
+                    result.push(name);
+                }
+            });
+            return result.length > 0 ? result : ['DDT4A'];
+        }
+
+        function getClassStudentCount(className) {
+            const target = String(className || '').trim().toUpperCase();
+            return students.filter(s => s.className === target).length;
+        }
+
         function createEmptyLab() {
             return {
                 r1: [null, null, null, null],
@@ -841,12 +845,11 @@
             }
             return {
                 matric,
-                name: String(s.name || '').trim(),
-                email: String(s.email || '').trim().toLowerCase(),
-                password: String(s.password || ''),
+                name: String(s.name || '').trim().toUpperCase(),
                 className: String(s.className || '').trim().toUpperCase(),
                 group: String(s.group || '').trim().toUpperCase(),
-                grades
+                grades,
+                updatedAt: s.updatedAt || ''
             };
         }
 
@@ -862,10 +865,14 @@
                 if (!raw) return;
                 const parsed = JSON.parse(raw);
                 if (parsed.settings && typeof parsed.settings === 'object') {
-                    settings = { ...settings, ...parsed.settings };
-                    if (!Array.isArray(settings.classes) || settings.classes.length === 0) {
-                        settings.classes = ['DDT4A', 'DDT4B'];
-                    }
+                    settings = {
+                        ...settings,
+                        ...parsed.settings,
+                        classes: normalizeClasses(parsed.settings.classes),
+                        maxGroups: Math.max(1, parseInt(parsed.settings.maxGroups, 10) || 10),
+                        minMembers: Math.max(1, parseInt(parsed.settings.minMembers, 10) || 2),
+                        maxMembers: Math.max(1, parseInt(parsed.settings.maxMembers, 10) || 4)
+                    };
                 }
                 if (Array.isArray(parsed.students)) {
                     const map = new Map();
@@ -885,7 +892,7 @@
          * ==================== KOMUNIKASI GOOGLE APPS SCRIPT ====================
          */
         async function fetchAllFromServer(showNotify = false) {
-            setSyncBadge('syncing', 'Memuat data...');
+            setSyncBadge('syncing', 'Menyegerak...');
             try {
                 const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getAll`, { redirect: 'follow' });
                 const json = await res.json();
@@ -894,10 +901,14 @@
 
                 const payload = json.data || json;
                 if (payload.settings && typeof payload.settings === 'object') {
-                    settings = { ...settings, ...payload.settings };
-                    if (!Array.isArray(settings.classes) || settings.classes.length === 0) {
-                        settings.classes = ['DDT4A', 'DDT4B'];
-                    }
+                    settings = {
+                        ...settings,
+                        ...payload.settings,
+                        classes: normalizeClasses(payload.settings.classes),
+                        maxGroups: Math.max(1, parseInt(payload.settings.maxGroups, 10) || settings.maxGroups || 10),
+                        minMembers: Math.max(1, parseInt(payload.settings.minMembers, 10) || settings.minMembers || 2),
+                        maxMembers: Math.max(1, parseInt(payload.settings.maxMembers, 10) || settings.maxMembers || 4)
+                    };
                 }
                 if (Array.isArray(payload.students)) {
                     const map = new Map();
@@ -921,14 +932,14 @@
                 if (showNotify) showToast('Data berjaya disegerakkan dari Google Sheets.', 'success');
                 return true;
             } catch (err) {
-                setSyncBadge('offline', 'Mod Luar Talian / Demo');
+                setSyncBadge('offline', 'Mod Luar Talian');
                 if (showNotify) showToast('Tidak dapat menyambung ke Google Sheets. Menggunakan data tempatan.', 'warning');
                 return false;
             }
         }
 
         async function postToServer(payload) {
-            setSyncBadge('syncing', 'Menyimpan...');
+            setSyncBadge('syncing', 'Menyegerak...');
             try {
                 const res = await fetch(GOOGLE_SCRIPT_URL, {
                     method: 'POST',
@@ -940,7 +951,7 @@
                 setSyncBadge('online', 'Google Sheets Aktif');
                 return json;
             } catch (err) {
-                setSyncBadge('offline', 'Mod Luar Talian / Demo');
+                setSyncBadge('offline', 'Mod Luar Talian');
                 return { status: 'error', offline: true, message: 'Gagal menyambung ke pelayan Google Apps Script.' };
             }
         }
@@ -954,9 +965,8 @@
 
         function getGroupReport(className, labNum, groupCode) {
             if (!className || !groupCode) return { mark: null, notes: '' };
-            const key1 = getReportKey(className, labNum, groupCode);
-            const key2 = `${String(className || '').toUpperCase()}__${labNum}__${String(groupCode || '').toUpperCase()}`;
-            const entry = reports[key1] || reports[key2];
+            const key = getReportKey(className, labNum, groupCode);
+            const entry = reports[key];
             if (!entry) return { mark: null, notes: '' };
             const scoreVal = entry.mark !== undefined ? entry.mark : entry.score;
             const noteVal = entry.notes !== undefined ? entry.notes : (entry.remark || '');
@@ -1041,7 +1051,7 @@
             const logoHtml = renderLogoHtml(settings.logoUrl);
             document.getElementById('headerLogoBox').innerHTML = logoHtml;
             document.getElementById('loginLogoBox').innerHTML = logoHtml;
-            document.getElementById('openSheetsLink').href = GOOGLE_SHEETS_URL;
+            document.getElementById('openSheetsLink').href = GOOGLE_SHEET_URL;
         }
 
         /**
@@ -1050,7 +1060,7 @@
         function populateGroupDropdown(className) {
             const sel = document.getElementById('stuRegGroup');
             if (!sel) return;
-            const maxG = Math.max(1, Number(settings.maxGroups) || 8);
+            const maxG = Math.max(1, Number(settings.maxGroups) || 10);
             const maxM = Math.max(1, Number(settings.maxMembers) || 4);
 
             sel.innerHTML = '<option value="">-- Pilih Kumpulan --</option>';
@@ -1068,29 +1078,29 @@
             }
 
             document.getElementById('stuGroupHint').textContent =
-                `Had ahli kumpulan: ${settings.minMembers || 2}–${maxM} pelajar setiap kumpulan.`;
+                `Had ahli kumpulan: ${settings.minMembers || 2}–${maxM} pelajar setiap kumpulan (Kumpulan 1 – ${maxG}).`;
         }
 
         function populateClassDropdowns() {
-            const clsList = Array.isArray(settings.classes) && settings.classes.length > 0 ? settings.classes : ['DDT4A', 'DDT4B'];
+            const clsNames = settings.classes;
 
             const regClsEl = document.getElementById('stuRegClass');
             const prevRegCls = regClsEl.value;
-            regClsEl.innerHTML = clsList.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-            regClsEl.value = clsList.includes(prevRegCls) ? prevRegCls : clsList[0];
+            regClsEl.innerHTML = clsNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+            regClsEl.value = clsNames.includes(prevRegCls) ? prevRegCls : (clsNames[0] || '');
 
-            ['lecClassFilter', 'analyticsClassFilter'].forEach(id => {
+            ['rubricClassFilter', 'analyticsClassFilter', 'stuListClassFilter'].forEach(id => {
                 const el = document.getElementById(id);
                 const prev = el.value || 'ALL';
                 el.innerHTML = '<option value="ALL">Semua Kelas</option>' +
-                    clsList.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-                el.value = (prev === 'ALL' || clsList.includes(prev)) ? prev : 'ALL';
+                    clsNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+                el.value = (prev === 'ALL' || clsNames.includes(prev)) ? prev : 'ALL';
             });
 
             const repClsEl = document.getElementById('reportClassFilter');
             const prevRep = repClsEl.value;
-            repClsEl.innerHTML = clsList.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-            repClsEl.value = clsList.includes(prevRep) ? prevRep : clsList[0];
+            repClsEl.innerHTML = clsNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+            repClsEl.value = clsNames.includes(prevRep) ? prevRep : (clsNames[0] || '');
 
             populateGroupDropdown(regClsEl.value);
         }
@@ -1122,9 +1132,7 @@
         function handleLogout() {
             currentUser = null;
             lecturerSessionPassword = '';
-            try { sessionStorage.removeItem(SESSION_LEC_KEY); } catch (e) {}
             document.getElementById('lecPassword').value = '';
-            document.getElementById('stuLoginPassword').value = '';
             switchView('login');
             showToast('Anda telah log keluar.', 'info');
         }
@@ -1148,20 +1156,20 @@
             document.getElementById('tabStudentBtn').className = 'py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
         });
 
-        // Sub-mod Pelajar: Log Masuk vs Daftar Baharu
-        document.getElementById('stuSubLoginBtn').addEventListener('click', () => {
-            document.getElementById('studentLoginForm').classList.remove('hidden');
+        // Sub-tab Pelajar: Semak Markah vs Daftar Pelajar
+        document.getElementById('stuSubCheckBtn').addEventListener('click', () => {
+            document.getElementById('studentCheckForm').classList.remove('hidden');
             document.getElementById('studentRegisterForm').classList.add('hidden');
-            document.getElementById('stuSubLoginBtn').className = 'py-1.5 rounded-lg text-xs font-bold bg-theme-600 text-white shadow-xs transition';
+            document.getElementById('stuSubCheckBtn').className = 'py-1.5 rounded-lg text-xs font-bold bg-theme-600 text-white shadow-xs transition';
             document.getElementById('stuSubRegisterBtn').className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
         });
 
         document.getElementById('stuSubRegisterBtn').addEventListener('click', () => {
             document.getElementById('studentRegisterForm').classList.remove('hidden');
-            document.getElementById('studentLoginForm').classList.add('hidden');
+            document.getElementById('studentCheckForm').classList.add('hidden');
             document.getElementById('stuSubRegisterBtn').className = 'py-1.5 rounded-lg text-xs font-bold bg-theme-600 text-white shadow-xs transition';
-            document.getElementById('stuSubLoginBtn').className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-            populateGroupDropdown(document.getElementById('stuRegClass').value);
+            document.getElementById('stuSubCheckBtn').className = 'py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+            populateClassDropdowns();
         });
 
         document.getElementById('stuRegClass').addEventListener('change', (e) => {
@@ -1169,91 +1177,48 @@
         });
 
         /**
-         * ==================== AUTENTIKASI PELAJAR & LUPA KATA LALUAN ====================
+         * ==================== MOD PELAJAR (RINGKAS) ====================
          */
-        document.getElementById('openForgotPassBtn').addEventListener('click', () => {
-            document.getElementById('forgotMatricInput').value = document.getElementById('stuLoginMatric').value.trim().toUpperCase();
-            openModal('forgotPassModal');
-        });
-
-        document.getElementById('forgotPassForm').addEventListener('submit', async (e) => {
+        document.getElementById('studentCheckForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const matric = document.getElementById('forgotMatricInput').value.trim().toUpperCase();
+            const matric = document.getElementById('stuCheckMatric').value.trim().toUpperCase();
             if (!matric) return;
 
-            const btn = document.getElementById('forgotPassSubmitBtn');
+            const btn = document.getElementById('stuCheckSubmitBtn');
             btn.disabled = true;
-            btn.textContent = 'Menghantar...';
+            btn.textContent = 'Menyemak...';
 
-            const res = await postToServer({ action: 'forgotStudentPassword', matric });
+            // Segerakkan data terkini dahulu supaya markah sentiasa up-to-date
+            await fetchAllFromServer(false);
 
             btn.disabled = false;
-            btn.textContent = 'Hantar ke Emel';
+            btn.textContent = 'Semak Markah Saya';
 
-            if (res && (res.status === 'ok' || res.status === 'success')) {
-                closeModal('forgotPassModal');
-                showToast(res.message || 'Kata laluan telah dihantar ke emel berdaftar anda.', 'success');
-            } else {
-                showToast(res?.message || 'Gagal menghantar emel. Pastikan No. Matrik telah didaftarkan.', 'error');
-            }
-        });
-
-        // Log Masuk Pelajar (No. Matrik + Kata Laluan)
-        document.getElementById('studentLoginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const matric = document.getElementById('stuLoginMatric').value.trim().toUpperCase();
-            const password = document.getElementById('stuLoginPassword').value;
-            if (!matric || !password) return;
-
-            const btn = document.getElementById('stuLoginSubmitBtn');
-            btn.disabled = true;
-            btn.textContent = 'Mengesahkan...';
-
-            const res = await postToServer({ action: 'loginStudent', matric, password });
-
-            btn.disabled = false;
-            btn.textContent = 'Log Masuk Pelajar';
-
-            if (res && (res.status === 'ok' || res.status === 'success') && res.student) {
-                const ns = normalizeStudent(res.student);
-                const idx = students.findIndex(s => s.matric === ns.matric);
-                if (idx >= 0) students[idx] = ns;
-                else students.push(ns);
-                saveLocalCache();
-                currentUser = { role: 'student', matric: ns.matric };
-                switchView('student');
-                showToast(`Selamat kembali, ${ns.name}!`, 'success');
+            const found = students.find(s => s.matric === matric);
+            if (!found) {
+                showToast('No. Kad Matrik tidak dijumpai. Sila daftar di tab "Daftar Pelajar" dahulu.', 'error');
                 return;
             }
 
-            // Sokongan sandaran tempatan jika pelayan luar talian
-            const localStu = students.find(s => s.matric === matric);
-            if (localStu && localStu.password && localStu.password === password) {
-                currentUser = { role: 'student', matric: localStu.matric };
-                switchView('student');
-                showToast(`Selamat kembali, ${localStu.name}!`, 'success');
-            } else {
-                showToast(res?.message || 'No. Matrik atau kata laluan tidak tepat.', 'error');
-            }
+            currentUser = { role: 'student', matric: found.matric };
+            switchView('student');
+            showToast(`Selamat datang, ${found.name}!`, 'success');
         });
 
-        // Daftar Baharu Pelajar
         document.getElementById('studentRegisterForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const matric = document.getElementById('stuRegMatric').value.trim().toUpperCase();
-            const name = document.getElementById('stuRegName').value.trim();
-            const email = document.getElementById('stuRegEmail').value.trim().toLowerCase();
-            const password = document.getElementById('stuRegPassword').value;
+            const name = document.getElementById('stuRegName').value.trim().toUpperCase();
             const className = document.getElementById('stuRegClass').value.trim().toUpperCase();
             const group = document.getElementById('stuRegGroup').value.trim().toUpperCase();
 
-            if (!matric || !name || !email || !password || !className || !group) {
-                showToast('Sila lengkapkan semua maklumat pendaftaran.', 'warning');
+            if (!matric || !name || !className || !group) {
+                showToast('Sila lengkapkan keempat-empat maklumat pendaftaran.', 'warning');
                 return;
             }
 
             if (students.some(s => s.matric === matric)) {
-                showToast('No. Matrik ini sudah didaftarkan. Sila gunakan tab "Log Masuk".', 'error');
+                showToast('No. Kad Matrik ini sudah didaftarkan. Sila gunakan tab "Semak Markah".', 'error');
                 return;
             }
 
@@ -1265,28 +1230,36 @@
 
             const btn = document.getElementById('stuRegSubmitBtn');
             btn.disabled = true;
-            btn.textContent = 'Mendaftar akaun...';
+            btn.textContent = 'Mendaftar...';
 
-            const studentObj = normalizeStudent({ matric, name, email, password, className, group, grades: {} });
-            students.push(studentObj);
-            saveLocalCache();
-
+            const studentObj = normalizeStudent({
+                matric, name, className, group, grades: {}, updatedAt: new Date().toISOString()
+            });
             const res = await postToServer({ action: 'registerStudent', student: studentObj });
 
             btn.disabled = false;
-            btn.textContent = 'Daftar Akaun Pelajar';
+            btn.textContent = 'Daftar Pelajar';
 
             if (res && (res.status === 'ok' || res.status === 'success')) {
+                students.push(studentObj);
+                saveLocalCache();
                 showToast(`Pendaftaran berjaya! Selamat datang, ${name}.`, 'success');
-            } else {
+                currentUser = { role: 'student', matric };
+                switchView('student');
+            } else if (res && res.offline) {
+                students.push(studentObj);
+                saveLocalCache();
                 showToast('Disimpan secara tempatan (Mod Luar Talian).', 'warning');
+                currentUser = { role: 'student', matric };
+                switchView('student');
+            } else {
+                showToast(res?.message || 'Pendaftaran gagal. Sila cuba lagi.', 'error');
             }
-
-            currentUser = { role: 'student', matric };
-            switchView('student');
         });
 
-        // Log Masuk Pensyarah (Semakan Kata Laluan di Pelayan Apps Script)
+        /**
+         * ==================== AUTENTIKASI PENSYARAH (SERVER-SIDE) ====================
+         */
         document.getElementById('lecturerLoginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const password = document.getElementById('lecPassword').value;
@@ -1303,10 +1276,9 @@
 
             if (res && res.valid === true) {
                 lecturerSessionPassword = password;
-                try { sessionStorage.setItem(SESSION_LEC_KEY, password); } catch (err) {}
                 currentUser = { role: 'lecturer' };
                 switchView('lecturer');
-                switchLecturerTab('students');
+                switchLecturerTab('rubric');
                 showToast('Berjaya log masuk sebagai Pensyarah.', 'success');
             } else if (res && res.valid === false) {
                 showToast('Kata laluan pensyarah tidak tepat.', 'error');
@@ -1330,7 +1302,6 @@
             document.getElementById('stuProfileMatric').textContent = stu.matric;
             document.getElementById('stuProfileClass').textContent = stu.className;
             document.getElementById('stuProfileGroup').textContent = `Kumpulan ${stu.group || '-'}`;
-            document.getElementById('stuProfileEmail').textContent = stu.email ? `Emel: ${stu.email}` : 'Emel: -';
             document.getElementById('stuProfileAvg').textContent = stats.average !== null ? `${stats.average} / 100` : 'Belum Dinilai';
 
             const grid = document.getElementById('studentAmaliGrid');
@@ -1409,21 +1380,18 @@
             const totalStu = students.length;
             document.getElementById('kpiTotalStudents').innerHTML = `${totalStu} <span class="text-xs font-semibold text-slate-400">pelajar</span>`;
 
-            // Pecahan bilangan pelajar mengikut kelas
-            const classOrder = [...new Set([...settings.classes, ...students.map(s => s.className)])];
-            document.getElementById('kpiClassBreakdown').innerHTML = classOrder.map(cls => {
-                const cnt = students.filter(s => s.className === cls).length;
-                return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-theme-50 text-theme-700 border border-theme-200">${escapeHtml(cls)}: ${cnt} pelajar</span>`;
+            document.getElementById('kpiClassBreakdown').innerHTML = settings.classes.map(cls => {
+                const cnt = getClassStudentCount(cls);
+                return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-theme-50 text-theme-700 border border-theme-200">${escapeHtml(cls)}: ${cnt}</span>`;
             }).join('');
 
-            // Bilangan kumpulan aktif
             const activeGroupSet = new Set();
             students.forEach(s => {
                 if (s.className && s.group) activeGroupSet.add(`${s.className}|${s.group}`);
             });
             document.getElementById('kpiActiveGroups').innerHTML = `${activeGroupSet.size} <span class="text-xs font-semibold text-slate-400">kumpulan</span>`;
+            document.getElementById('kpiGroupLimitsSub').textContent = `Had ahli: ${settings.minMembers}–${settings.maxMembers} orang | Maks ${settings.maxGroups} kump/kelas`;
 
-            // Kemajuan pemarkahan & purata keseluruhan
             const totalSlots = totalStu * TOTAL_LABS;
             const summaries = students.map(calculateStudentStats);
             const gradedSlots = summaries.reduce((sum, x) => sum + x.gradedCount, 0);
@@ -1450,7 +1418,7 @@
             const activeCls = 'lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-theme-700 shadow-sm transition';
             const inactiveCls = 'lec-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
 
-            ['students', 'reports', 'analytics', 'classes', 'portal'].forEach(t => {
+            ['rubric', 'reports', 'analytics', 'students', 'settings'].forEach(t => {
                 document.getElementById(`tabPanel-${t}`).classList.toggle('hidden', t !== tab);
             });
 
@@ -1458,11 +1426,11 @@
                 btn.className = btn.dataset.lecTab === tab ? activeCls : inactiveCls;
             });
 
-            if (tab === 'students') renderLecturerTable();
+            if (tab === 'rubric') renderRubricTable();
             if (tab === 'reports') renderReportsTab();
             if (tab === 'analytics') renderAnalyticsTab();
-            if (tab === 'classes') renderClassSettingsTab();
-            if (tab === 'portal') renderPortalSettingsTab();
+            if (tab === 'students') renderStudentListTable();
+            if (tab === 'settings') renderSettingsTab();
         }
 
         document.querySelectorAll('.lec-tab-btn').forEach(btn => {
@@ -1475,10 +1443,11 @@
             switchLecturerTab(activeLecturerTab);
         }
 
-        // TAB 1: Senarai Pelajar & Rubrik (80%)
-        function renderLecturerTable() {
-            const search = document.getElementById('lecSearchInput').value.trim().toLowerCase();
-            const clsFilter = document.getElementById('lecClassFilter').value;
+        // TAB 1: Pemarkahan Rubrik (80%)
+        function renderRubricTable() {
+            const search = document.getElementById('rubricSearchInput').value.trim().toLowerCase();
+            const clsFilter = document.getElementById('rubricClassFilter').value;
+            const labNum = Number(document.getElementById('rubricAmaliFilter').value) || 1;
 
             const filtered = students
                 .filter(s => {
@@ -1486,56 +1455,36 @@
                     const matchSearch = !search ||
                         s.name.toLowerCase().includes(search) ||
                         s.matric.toLowerCase().includes(search) ||
-                        s.email.toLowerCase().includes(search);
+                        s.group.toLowerCase().includes(search);
                     return matchCls && matchSearch;
                 })
                 .sort((a, b) => a.className.localeCompare(b.className) || a.matric.localeCompare(b.matric));
 
-            document.getElementById('studentListHeader').textContent = `Senarai Pelajar (${filtered.length} pelajar)`;
+            document.getElementById('rubricHeaderCount').textContent = `Pemarkahan Rubrik — Amali ${labNum} (${filtered.length} pelajar)`;
 
-            const tbody = document.getElementById('lecturerTableBody');
+            const tbody = document.getElementById('rubricTableBody');
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="11" class="py-10 text-center text-xs text-slate-400">Tiada rekod pelajar ditemui.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-xs text-slate-400">Tiada rekod pelajar ditemui.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = filtered.map(s => {
-                const stats = calculateStudentStats(s);
-                let labCells = '';
-                for (let i = 1; i <= TOTAL_LABS; i++) {
-                    const res = calculateLabScore(s.grades[String(i)], s.className, i, s.group);
-                    labCells += `
-                        <td class="py-3 px-2 text-center align-middle">
-                            ${res.graded
-                                ? `<span class="block text-xs font-extrabold ${res.total100 >= 80 ? 'text-emerald-600' : (res.total100 >= 50 ? 'text-theme-600' : 'text-rose-600')}">${res.total100}</span>
-                                   <span class="block text-[9px] text-slate-500">R:${res.rubric80} L:${res.hasReport ? res.report20 : '-'}</span>`
-                                : `<span class="text-xs text-slate-300">-</span>`
-                            }
-                        </td>
-                    `;
-                }
-
+                const res = calculateLabScore(s.grades[String(labNum)], s.className, labNum, s.group);
                 return `
                     <tr class="hover:bg-slate-50/80 transition">
                         <td class="py-3 px-4 font-mono text-xs font-bold text-slate-800 whitespace-nowrap">${escapeHtml(s.matric)}</td>
-                        <td class="py-3 px-3">
-                            <p class="font-bold text-slate-900 text-xs">${escapeHtml(s.name)}</p>
-                            <p class="text-[11px] text-slate-500">${escapeHtml(s.email || '-')}</p>
-                        </td>
+                        <td class="py-3 px-3 font-bold text-slate-900 text-xs">${escapeHtml(s.name)}</td>
                         <td class="py-3 px-3 text-center whitespace-nowrap">
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-theme-100 text-theme-700">${escapeHtml(s.className)}</span>
                             <span class="ml-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">${escapeHtml(s.group || '-')}</span>
                         </td>
-                        ${labCells}
-                        <td class="py-3 px-3 text-center font-extrabold text-xs ${stats.average !== null ? 'text-slate-900' : 'text-slate-300'}">
-                            ${stats.average !== null ? stats.average : '-'}
-                        </td>
+                        <td class="py-3 px-3 text-center text-xs font-bold text-emerald-700">${res.hasR1 ? res.r1Score : '-'}</td>
+                        <td class="py-3 px-3 text-center text-xs font-bold text-rose-700">${res.hasR2 ? res.r2Score : '-'}</td>
+                        <td class="py-3 px-3 text-center text-xs font-bold text-sky-700">${res.hasReport ? res.report20 : '-'}</td>
+                        <td class="py-3 px-3 text-center text-xs font-extrabold ${res.graded ? 'text-slate-900' : 'text-slate-300'}">${res.graded ? res.total100 : '-'}</td>
                         <td class="py-3 px-4 text-right whitespace-nowrap">
-                            <button type="button" onclick="openGradeModal('${escapeHtml(s.matric)}')" class="px-3 py-1.5 rounded-xl bg-theme-600 hover:bg-theme-700 text-white text-xs font-bold shadow-xs transition mr-1">
+                            <button type="button" onclick="openGradeModal('${escapeHtml(s.matric)}', ${labNum})" class="px-3 py-1.5 rounded-xl bg-theme-600 hover:bg-theme-700 text-white text-xs font-bold shadow-xs transition">
                                 Isi Rubrik
-                            </button>
-                            <button type="button" onclick="promptDeleteStudent('${escapeHtml(s.matric)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
-                                Padam
                             </button>
                         </td>
                     </tr>
@@ -1543,16 +1492,20 @@
             }).join('');
         }
 
-        document.getElementById('lecSearchInput').addEventListener('input', renderLecturerTable);
-        document.getElementById('lecClassFilter').addEventListener('change', renderLecturerTable);
+        document.getElementById('rubricSearchInput').addEventListener('input', renderRubricTable);
+        document.getElementById('rubricClassFilter').addEventListener('change', renderRubricTable);
+        document.getElementById('rubricAmaliFilter').addEventListener('change', renderRubricTable);
         document.getElementById('reportClassFilter').addEventListener('change', renderReportsTab);
         document.getElementById('analyticsClassFilter').addEventListener('change', renderAnalyticsTab);
+        document.getElementById('stuListSearchInput').addEventListener('input', renderStudentListTable);
+        document.getElementById('stuListClassFilter').addEventListener('change', renderStudentListTable);
 
         // TAB 2: Markah Laporan (20%)
         function renderReportsTab() {
-            const cls = document.getElementById('reportClassFilter').value || settings.classes[0];
-            const maxG = Math.max(1, Number(settings.maxGroups) || 8);
-            const maxM = Math.max(1, Number(settings.maxMembers) || 4);
+            const cls = document.getElementById('reportClassFilter').value || (settings.classes[0] || '');
+            const maxG = Math.max(1, Number(settings.maxGroups) || 10);
+            const minM = Math.max(1, Number(settings.minMembers) || 2);
+            const maxM = Math.max(minM, Number(settings.maxMembers) || 4);
 
             const tabsEl = document.getElementById('reportAmaliTabs');
             tabsEl.innerHTML = Array.from({ length: TOTAL_LABS }, (_, idx) => {
@@ -1568,7 +1521,7 @@
                         isActive ? 'bg-theme-600 text-white border-theme-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                     }">
                         Amali ${labNum}
-                        <span class="block text-[10px] font-medium ${isActive ? 'opacity-90' : 'text-slate-400'}">${filled}/${maxG} kumpulan</span>
+                        <span class="block text-[10px] font-medium ${isActive ? 'opacity-90' : 'text-slate-400'}">${filled} diisi</span>
                     </button>
                 `;
             }).join('');
@@ -1583,11 +1536,16 @@
             const grid = document.getElementById('reportGroupsGrid');
             grid.innerHTML = '';
 
+            let activeGroupsCount = 0;
             for (let g = 1; g <= maxG; g++) {
                 const groupCode = `K${g}`;
                 const members = students.filter(s => s.className === cls && s.group === groupCode);
                 const rep = getGroupReport(cls, activeReportLab, groupCode);
                 const hasScore = rep.mark !== null && rep.mark !== '' && !isNaN(rep.mark);
+                if (members.length === 0 && !hasScore) continue;
+                activeGroupsCount++;
+
+                const isUnderMin = members.length > 0 && members.length < minM;
 
                 const memberHtml = members.length > 0
                     ? members.map(m => `
@@ -1607,10 +1565,16 @@
                                 <span class="px-2.5 py-1 rounded-lg bg-theme-50 text-theme-700 font-extrabold text-xs">Kumpulan ${g} (${groupCode})</span>
                                 <span class="text-xs font-semibold text-slate-500">Amali ${activeReportLab}</span>
                             </div>
-                            <span class="text-[11px] font-bold ${members.length >= (settings.minMembers || 2) ? 'text-emerald-600' : 'text-amber-600'}">
-                                ${members.length}/${maxM} pelajar
+                            <span class="text-[11px] font-bold ${isUnderMin ? 'text-amber-600' : 'text-emerald-600'}">
+                                ${members.length}/${maxM} ahli
                             </span>
                         </div>
+
+                        ${isUnderMin ? `
+                            <div class="px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-700">
+                                Amaran: Ahli kurang daripada had minimum (${minM} orang).
+                            </div>
+                        ` : ''}
 
                         <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
                             <p class="text-[10px] font-bold uppercase text-slate-400 mb-1">Ahli Kumpulan (${members.length} orang):</p>
@@ -1634,6 +1598,11 @@
                     </div>
                 `;
                 grid.appendChild(card);
+            }
+
+            if (activeGroupsCount === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400">Belum ada kumpulan aktif bagi kelas ${escapeHtml(cls)}.</div>`;
+                return;
             }
 
             grid.querySelectorAll('.save-rep-btn').forEach(btn => {
@@ -1687,9 +1656,28 @@
         function renderAnalyticsTab() {
             const clsFilter = document.getElementById('analyticsClassFilter').value;
             const list = students.filter(s => clsFilter === 'ALL' || s.className === clsFilter);
-            const summaries = list.map(s => ({ student: s, stats: calculateStudentStats(s) }));
-            const graded = summaries.filter(x => x.stats.average !== null);
 
+            // 1. Perbandingan Purata Markah Mengikut Kelas
+            document.getElementById('analyticsClassBars').innerHTML = settings.classes.map(cls => {
+                const clsStu = students.filter(s => s.className === cls);
+                const clsGraded = clsStu.map(calculateStudentStats).filter(st => st.average !== null);
+                const avg = clsGraded.length > 0
+                    ? Number((clsGraded.reduce((sum, st) => sum + st.average, 0) / clsGraded.length).toFixed(1))
+                    : 0;
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-bold text-slate-800">${escapeHtml(cls)} <span class="text-slate-400 font-normal">(${clsStu.length} pelajar)</span></span>
+                            <span class="font-extrabold text-slate-900">${clsGraded.length > 0 ? avg + ' / 100' : 'Belum dinilai'}</span>
+                        </div>
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-theme-600 rounded-full transition-all" style="width:${Math.min(100, Math.round(avg))}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 2. Prestasi Purata Mengikut Amali 1-6
             document.getElementById('analyticsAmaliBars').innerHTML = Array.from({ length: TOTAL_LABS }, (_, idx) => {
                 const labNum = idx + 1;
                 let sum = 0, cnt = 0;
@@ -1705,111 +1693,131 @@
                             <span class="font-bold text-slate-900">${cnt > 0 ? avg + ' / 100' : 'Belum dinilai'} <span class="text-slate-400 font-normal">(${cnt} pelajar)</span></span>
                         </div>
                         <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full bg-theme-600 rounded-full" style="width:${Math.min(100, Math.round(avg))}%"></div>
+                            <div class="h-full bg-emerald-500 rounded-full" style="width:${Math.min(100, Math.round(avg))}%"></div>
                         </div>
                     </div>
                 `;
             }).join('');
 
-            const tiers = [
-                { label: 'Cemerlang (80 – 100)', count: graded.filter(x => x.stats.average >= 80).length, color: 'bg-emerald-500' },
-                { label: 'Baik (65 – 79)', count: graded.filter(x => x.stats.average >= 65 && x.stats.average < 80).length, color: 'bg-theme-600' },
-                { label: 'Memuaskan (50 – 64)', count: graded.filter(x => x.stats.average >= 50 && x.stats.average < 65).length, color: 'bg-amber-500' },
-                { label: 'Perlu Bimbingan (< 50)', count: graded.filter(x => x.stats.average < 50).length, color: 'bg-rose-500' },
-                { label: 'Belum Dinilai', count: summaries.filter(x => x.stats.average === null).length, color: 'bg-slate-400' }
-            ];
-            document.getElementById('analyticsTierBars').innerHTML = tiers.map(t => {
-                const pct = list.length > 0 ? Math.round((t.count / list.length) * 100) : 0;
-                return `
-                    <div>
-                        <div class="flex justify-between text-xs mb-1">
-                            <span class="font-semibold text-slate-700">${t.label}</span>
-                            <span class="font-bold text-slate-900">${t.count} pelajar (${pct}%)</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full ${t.color} rounded-full" style="width:${pct}%"></div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            // 3. Ringkasan Status Saiz Kumpulan
+            const groupMap = new Map();
+            list.forEach(s => {
+                if (!s.className || !s.group) return;
+                const k = `${s.className} • ${s.group}`;
+                groupMap.set(k, (groupMap.get(k) || 0) + 1);
+            });
 
-            const classOrder = [...new Set([...settings.classes, ...students.map(s => s.className)])];
-            document.getElementById('analyticsClassCompare').innerHTML = classOrder.map(cls => {
-                const clsStu = students.filter(s => s.className === cls);
-                const clsGraded = clsStu.map(calculateStudentStats).filter(st => st.average !== null);
-                const clsAvg = clsGraded.length > 0
-                    ? Number((clsGraded.reduce((sum, st) => sum + st.average, 0) / clsGraded.length).toFixed(1))
-                    : 0;
-                return `
-                    <div>
-                        <div class="flex justify-between text-xs mb-1">
-                            <span class="font-bold text-slate-800">${escapeHtml(cls)} <span class="font-normal text-slate-500">(${clsStu.length} pelajar berdaftar)</span></span>
-                            <span class="font-bold text-theme-700">${clsGraded.length > 0 ? clsAvg + ' / 100' : 'Belum dinilai'}</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full bg-emerald-500 rounded-full" style="width:${Math.min(100, Math.round(clsAvg))}%"></div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            const statusBox = document.getElementById('analyticsGroupStatus');
+            if (groupMap.size === 0) {
+                statusBox.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Belum ada kumpulan aktif.</p>`;
+                return;
+            }
 
-            const top5 = [...graded].sort((a, b) => b.stats.average - a.stats.average).slice(0, 5);
-            document.getElementById('analyticsTopStudents').innerHTML = top5.length > 0
-                ? top5.map((x, i) => `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100 text-xs">
-                        <div class="min-w-0">
-                            <p class="font-bold text-slate-900 truncate">${i + 1}. ${escapeHtml(x.student.name)}</p>
-                            <p class="text-[11px] text-slate-500 font-mono">${escapeHtml(x.student.matric)} &bull; ${escapeHtml(x.student.className)}</p>
-                        </div>
-                        <span class="font-extrabold text-emerald-700 text-sm shrink-0">${x.stats.average} / 100</span>
-                    </div>
-                `).join('')
-                : '<p class="text-xs text-slate-400">Belum ada pelajar dinilai.</p>';
+            const minM = Math.max(1, Number(settings.minMembers) || 2);
+            const maxM = Math.max(minM, Number(settings.maxMembers) || 4);
 
-            const needAttn = summaries.filter(x => x.stats.average === null || x.stats.average < 50);
-            document.getElementById('analyticsNeedAttention').innerHTML = needAttn.length > 0
-                ? needAttn.slice(0, 8).map(x => `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-rose-50/60 border border-rose-100 text-xs gap-2">
-                        <div class="min-w-0">
-                            <p class="font-bold text-slate-900 truncate">${escapeHtml(x.student.name)}</p>
-                            <p class="text-[11px] text-slate-500 font-mono">${escapeHtml(x.student.matric)} &bull; ${escapeHtml(x.student.className)}</p>
+            statusBox.innerHTML = Array.from(groupMap.entries())
+                .sort((a, b) => a[0].localeCompare(b[0]))
+                .map(([label, cnt]) => {
+                    let badgeCls = 'bg-emerald-100 text-emerald-700';
+                    let statusText = 'Sesuai';
+                    if (cnt < minM) {
+                        badgeCls = 'bg-amber-100 text-amber-700';
+                        statusText = `Kurang (<${minM})`;
+                    } else if (cnt >= maxM) {
+                        badgeCls = 'bg-sky-100 text-sky-700';
+                        statusText = 'Penuh';
+                    }
+                    return `
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+                            <span class="font-bold text-slate-800">${escapeHtml(label)}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-slate-600">${cnt}/${maxM} ahli</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${statusText}</span>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="font-bold ${x.stats.average === null ? 'text-slate-500' : 'text-rose-600'}">
-                                ${x.stats.average === null ? 'Belum Dinilai' : x.stats.average + '/100'}
-                            </span>
-                            <button type="button" onclick="openGradeModal('${escapeHtml(x.student.matric)}')" class="px-2.5 py-1 rounded-lg bg-theme-600 hover:bg-theme-700 text-white text-[11px] font-semibold">
-                                Isi Rubrik
-                            </button>
-                        </div>
-                    </div>
-                `).join('')
-                : '<p class="text-xs text-emerald-600 font-medium">Semua pelajar yang dinilai mencapai tahap lulus!</p>';
+                    `;
+                }).join('');
         }
 
-        // TAB 4: Tetapan Kelas
-        function renderClassSettingsTab() {
+        // TAB 4: Senarai Pelajar
+        function renderStudentListTable() {
+            const search = document.getElementById('stuListSearchInput').value.trim().toLowerCase();
+            const clsFilter = document.getElementById('stuListClassFilter').value;
+
+            const filtered = students
+                .filter(s => {
+                    const matchCls = clsFilter === 'ALL' || s.className === clsFilter;
+                    const matchSearch = !search ||
+                        s.name.toLowerCase().includes(search) ||
+                        s.matric.toLowerCase().includes(search);
+                    return matchCls && matchSearch;
+                })
+                .sort((a, b) => a.className.localeCompare(b.className) || a.matric.localeCompare(b.matric));
+
+            document.getElementById('studentListHeader').textContent = `Senarai Pelajar (${filtered.length} pelajar)`;
+
+            const tbody = document.getElementById('studentListTableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-xs text-slate-400">Tiada rekod pelajar ditemui.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(s => {
+                const stats = calculateStudentStats(s);
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3 px-4 font-mono text-xs font-bold text-slate-800 whitespace-nowrap">${escapeHtml(s.matric)}</td>
+                        <td class="py-3 px-3 font-bold text-slate-900 text-xs">${escapeHtml(s.name)}</td>
+                        <td class="py-3 px-3 text-center">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-theme-100 text-theme-700">${escapeHtml(s.className)}</span>
+                        </td>
+                        <td class="py-3 px-3 text-center">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">${escapeHtml(s.group || '-')}</span>
+                        </td>
+                        <td class="py-3 px-3 text-center font-extrabold text-xs ${stats.average !== null ? 'text-slate-900' : 'text-slate-300'}">
+                            ${stats.average !== null ? `${stats.average} / 100` : '-'}
+                        </td>
+                        <td class="py-3 px-3 text-center text-[11px] text-slate-500 whitespace-nowrap">${formatIsoDate(s.updatedAt)}</td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <button type="button" onclick="promptDeleteStudent('${escapeHtml(s.matric)}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+                                Padam
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // TAB 5: Tetapan
+        function renderSettingsTab() {
             draftClasses = [...settings.classes];
-            document.getElementById('setMaxGroups').value = settings.maxGroups || 8;
+            draftTheme = settings.theme || 'indigo';
+            document.getElementById('setMaxGroups').value = settings.maxGroups || 10;
             document.getElementById('setMinMembers').value = settings.minMembers || 2;
             document.getElementById('setMaxMembers').value = settings.maxMembers || 4;
+            document.getElementById('setPortalTitle').value = settings.portalTitle || 'Portal Latihan Amali';
+            document.getElementById('setCourseName').value = settings.courseName || '';
+            document.getElementById('logoUrlInput').value = settings.logoUrl || '';
+            document.getElementById('logoPreviewBox').innerHTML = renderLogoHtml(settings.logoUrl || '');
             renderClassListEditor();
+            renderThemePalette();
         }
 
         function renderClassListEditor() {
             const box = document.getElementById('classListEditor');
             box.innerHTML = draftClasses.map((cls, idx) => {
-                const cnt = students.filter(s => s.className === cls).length;
+                const cnt = getClassStudentCount(cls);
                 return `
-                    <div class="flex items-center gap-2">
-                        <input type="text" data-cls-idx="${idx}" value="${escapeHtml(cls)}" class="cls-edit-inp flex-1 px-3 py-2 text-xs font-bold uppercase rounded-xl border border-slate-300 outline-none">
-                        <span class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold whitespace-nowrap">${cnt} pelajar</span>
-                        <button type="button" data-del-idx="${idx}" class="cls-del-btn px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">Padam</button>
+                    <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200">
+                        <input type="text" data-cls-idx="${idx}" value="${escapeHtml(cls)}" class="cls-name-inp flex-1 px-2.5 py-1.5 text-xs font-bold uppercase rounded-lg border border-slate-300 bg-white outline-none">
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-600 whitespace-nowrap">${cnt} pelajar</span>
+                        <button type="button" data-del-idx="${idx}" class="cls-del-btn px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">Buang</button>
                     </div>
                 `;
             }).join('');
 
-            box.querySelectorAll('.cls-edit-inp').forEach(inp => {
+            box.querySelectorAll('.cls-name-inp').forEach(inp => {
                 inp.addEventListener('input', () => {
                     draftClasses[Number(inp.dataset.clsIdx)] = inp.value.trim().toUpperCase();
                 });
@@ -1827,62 +1835,28 @@
         }
 
         document.getElementById('addClassBtn').addEventListener('click', () => {
-            const inp = document.getElementById('newClassNameInput');
-            const name = inp.value.trim().toUpperCase();
-            if (!name) return;
+            const nameInp = document.getElementById('newClassNameInput');
+            const name = nameInp.value.trim().toUpperCase();
+            if (!name) {
+                showToast('Sila masukkan nama kelas.', 'warning');
+                return;
+            }
             if (draftClasses.includes(name)) {
                 showToast('Nama kelas sudah wujud.', 'warning');
                 return;
             }
             draftClasses.push(name);
-            inp.value = '';
+            nameInp.value = '';
             renderClassListEditor();
         });
 
-        document.getElementById('classSettingsForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const cleaned = [...new Set(draftClasses.map(c => c.trim().toUpperCase()).filter(Boolean))];
-            if (cleaned.length === 0) {
-                showToast('Sila masukkan sekurang-kurangnya satu kelas.', 'error');
-                return;
-            }
-            const maxGroups = Math.max(1, parseInt(document.getElementById('setMaxGroups').value, 10) || 8);
-            const minMembers = Math.max(1, parseInt(document.getElementById('setMinMembers').value, 10) || 2);
-            const maxMembers = Math.max(minMembers, parseInt(document.getElementById('setMaxMembers').value, 10) || 4);
-
-            settings = { ...settings, classes: cleaned, maxGroups, minMembers, maxMembers };
-            saveLocalCache();
-            renderLecturerKPIs();
-            populateClassDropdowns();
-
-            const btn = document.getElementById('saveClassSettingsBtn');
-            btn.disabled = true;
-            btn.textContent = 'Menyimpan...';
-
-            const res = await postToServer({
-                action: 'saveSettings',
-                password: lecturerSessionPassword,
-                settings
-            });
-
-            btn.disabled = false;
-            btn.textContent = 'Simpan Tetapan Kelas';
-
-            if (res && (res.status === 'ok' || res.status === 'success')) {
-                showToast('Tetapan kelas & had berjaya disimpan!', 'success');
-            } else {
-                showToast(res?.message || 'Disimpan secara tempatan.', 'warning');
-            }
-        });
-
-        // TAB 5: Tema, Logo & Kata Laluan
         function renderThemePalette() {
             const palette = document.getElementById('themePalette');
             palette.innerHTML = THEME_OPTIONS.map(t => `
                 <button type="button" data-theme="${t.id}" class="theme-opt-btn p-2 rounded-xl border text-center transition ${
                     draftTheme === t.id ? 'border-slate-900 bg-slate-100 ring-2 ring-slate-900/20' : 'border-slate-200 bg-white hover:bg-slate-50'
                 }">
-                    <span class="block w-6 h-6 rounded-full mx-auto mb-1" style="background-color:${t.swatch}"></span>
+                    <span class="block w-5 h-5 rounded-full mx-auto mb-1" style="background-color:${t.swatch}"></span>
                     <span class="block text-[10px] font-bold text-slate-700">${t.label}</span>
                 </button>
             `).join('');
@@ -1896,68 +1870,35 @@
             });
         }
 
-        function renderPortalSettingsTab() {
-            draftTheme = settings.theme || 'indigo';
-            draftLogoUrl = settings.logoUrl || '';
-            document.getElementById('setPortalTitle').value = settings.portalTitle || 'Portal Latihan Amali';
-            document.getElementById('setCourseName').value = settings.courseName || '';
-            document.getElementById('logoUrlInput').value = draftLogoUrl.startsWith('http') ? draftLogoUrl : '';
-            document.getElementById('logoFileInput').value = '';
-            document.getElementById('logoPreviewBox').innerHTML = renderLogoHtml(draftLogoUrl);
-            renderThemePalette();
-        }
-
-        document.getElementById('logoFileInput').addEventListener('change', (e) => {
-            const file = e.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    const maxDim = 128;
-                    let w = img.width, h = img.height;
-                    if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
-                    else if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
-                    canvas.width = w;
-                    canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    draftLogoUrl = canvas.toDataURL('image/png', 0.85);
-                    document.getElementById('logoPreviewBox').innerHTML = renderLogoHtml(draftLogoUrl);
-                };
-                img.src = reader.result;
-            };
-            reader.readAsDataURL(file);
-        });
-
         document.getElementById('logoUrlInput').addEventListener('input', (e) => {
-            const url = e.target.value.trim();
-            if (url) {
-                draftLogoUrl = url;
-                document.getElementById('logoPreviewBox').innerHTML = renderLogoHtml(draftLogoUrl);
-            }
+            document.getElementById('logoPreviewBox').innerHTML = renderLogoHtml(e.target.value.trim());
         });
 
-        document.getElementById('resetLogoBtn').addEventListener('click', () => {
-            draftLogoUrl = '';
-            document.getElementById('logoFileInput').value = '';
-            document.getElementById('logoUrlInput').value = '';
-            document.getElementById('logoPreviewBox').innerHTML = renderLogoHtml('');
-        });
-
-        document.getElementById('portalBrandingForm').addEventListener('submit', async (e) => {
+        document.getElementById('generalSettingsForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const cleanedClasses = normalizeClasses(draftClasses);
+            const maxGroups = Math.max(1, parseInt(document.getElementById('setMaxGroups').value, 10) || 10);
+            const minMembers = Math.max(1, parseInt(document.getElementById('setMinMembers').value, 10) || 2);
+            const maxMembers = Math.max(minMembers, parseInt(document.getElementById('setMaxMembers').value, 10) || 4);
+
             settings = {
                 ...settings,
+                classes: cleanedClasses,
+                maxGroups,
+                minMembers,
+                maxMembers,
                 portalTitle: document.getElementById('setPortalTitle').value.trim() || 'Portal Latihan Amali',
                 courseName: document.getElementById('setCourseName').value.trim(),
                 theme: draftTheme,
-                logoUrl: draftLogoUrl
+                logoUrl: document.getElementById('logoUrlInput').value.trim()
             };
+
             saveLocalCache();
             applyBranding();
+            populateClassDropdowns();
+            renderLecturerKPIs();
 
-            const btn = document.getElementById('saveBrandingBtn');
+            const btn = document.getElementById('saveAllSettingsBtn');
             btn.disabled = true;
             btn.textContent = 'Menyimpan...';
 
@@ -1968,10 +1909,10 @@
             });
 
             btn.disabled = false;
-            btn.textContent = 'Simpan Tema & Logo';
+            btn.textContent = 'Simpan Tetapan';
 
             if (res && (res.status === 'ok' || res.status === 'success')) {
-                showToast('Tema, logo & tajuk portal berjaya disimpan!', 'success');
+                showToast('Semua tetapan berjaya disimpan ke Google Sheets!', 'success');
             } else {
                 showToast(res?.message || 'Disimpan secara tempatan.', 'warning');
             }
@@ -2004,20 +1945,19 @@
 
             if (res && (res.status === 'ok' || res.status === 'success')) {
                 lecturerSessionPassword = newPassword;
-                try { sessionStorage.setItem(SESSION_LEC_KEY, newPassword); } catch (err) {}
                 document.getElementById('oldPassInput').value = '';
                 document.getElementById('newPassInput').value = '';
                 document.getElementById('confirmPassInput').value = '';
                 showToast('Kata laluan pensyarah berjaya ditukar di pelayan!', 'success');
             } else {
-                showToast(res?.message || 'Gagal menukar kata laluan. Pastikan kata laluan semasa betul.', 'error');
+                showToast(res?.message || 'Gagal menukar kata laluan.', 'error');
             }
         });
 
         /**
          * ==================== MODAL PENILAIAN RUBRIK (80%) ====================
          */
-        function openGradeModal(matric) {
+        function openGradeModal(matric, initialLab = 1) {
             const stu = students.find(s => s.matric === matric);
             if (!stu) return;
 
@@ -2026,7 +1966,7 @@
             for (let i = 1; i <= TOTAL_LABS; i++) {
                 gradingDraftLabs[String(i)] = normalizeLab(stu.grades[String(i)]);
             }
-            activeGradeLab = 1;
+            activeGradeLab = initialLab;
 
             document.getElementById('gradeModalTitle').textContent = `Penilaian Rubrik: ${stu.name}`;
             document.getElementById('gradeModalSubtitle').textContent = `${stu.matric} • Kelas ${stu.className} • Kumpulan ${stu.group || '-'}`;
@@ -2086,8 +2026,8 @@
 
             const r1RowsHtml = RUBRIC_1_ASPECTS.map((label, idx) => {
                 const val = lab.r1[idx];
-                const btns = [1, 2, 3, 4, 5].map(n => `
-                    <button type="button" data-r="r1" data-idx="${idx}" data-val="${n}" title="${R1_SCALE_LABELS[n]}" class="rubric-btn w-8 h-8 rounded-lg text-xs font-bold border transition ${
+                const btns = [0, 1, 2, 3, 4, 5].map(n => `
+                    <button type="button" data-r="r1" data-idx="${idx}" data-val="${n}" class="rubric-btn w-8 h-8 rounded-lg text-xs font-bold border transition ${
                         val === n ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-emerald-50'
                     }">${n}</button>
                 `).join('');
@@ -2101,7 +2041,7 @@
 
             const r2RowsHtml = RUBRIC_2_ASPECTS.map((asp, idx) => {
                 const val = lab.r2[idx];
-                const btns = [1, 2, 3, 4, 5].map(n => `
+                const btns = [0, 1, 2, 3, 4, 5].map(n => `
                     <button type="button" data-r="r2" data-idx="${idx}" data-val="${n}" class="rubric-btn w-8 h-8 rounded-lg text-xs font-bold border transition ${
                         val === n ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-rose-50'
                     }">${n}</button>
@@ -2169,6 +2109,7 @@
 
             const labData = normalizeLab(gradingDraftLabs[String(activeGradeLab)]);
             gradingStudentRef.grades[String(activeGradeLab)] = labData;
+            gradingStudentRef.updatedAt = new Date().toISOString();
             saveLocalCache();
             renderLecturerKPIs();
 
@@ -2243,12 +2184,11 @@
             return cand;
         }
 
-        function buildExcelRow(s) {
+        function buildExcelRow(s, exportTimestamp) {
             const stats = calculateStudentStats(s);
             const row = {
                 'No. Matrik': s.matric,
-                'Nama': s.name,
-                'Emel': s.email || '-',
+                'Nama Penuh': s.name,
                 'Kelas': s.className,
                 'Kumpulan': s.group || '-'
             };
@@ -2259,10 +2199,9 @@
                 row[`A${i} R2 (/40)`] = res.hasR2 ? res.r2Score : '';
                 row[`A${i} Laporan (/20)`] = res.hasReport ? res.report20 : '';
                 row[`A${i} Jumlah (/100)`] = res.graded ? res.total100 : '';
-                row[`A${i} Tarikh`] = res.hasRubric && lab.date ? formatDisplayDate(lab.date) : '';
-                row[`A${i} Masa`] = res.hasRubric && lab.time ? lab.time : '';
             }
             row['Purata (/100)'] = stats.average !== null ? stats.average : '';
+            row['Masa Eksport'] = exportTimestamp;
             return row;
         }
 
@@ -2276,20 +2215,21 @@
                 return;
             }
 
+            const exportTimestamp = `${formatDisplayDate(getTodayDateStr())} ${getCurrentTimeStr()}`;
             const sorted = [...students].sort((a, b) => a.className.localeCompare(b.className) || a.matric.localeCompare(b.matric));
-            const classOrder = [...new Set([...settings.classes, ...sorted.map(s => s.className)])];
+            const classNames = [...new Set([...settings.classes, ...sorted.map(s => s.className)])];
 
             const wb = XLSX.utils.book_new();
             const usedNames = new Set();
 
-            classOrder.forEach(cls => {
+            classNames.forEach(cls => {
                 const clsList = sorted.filter(s => s.className === cls);
                 if (clsList.length === 0) return;
-                const ws = XLSX.utils.json_to_sheet(clsList.map(buildExcelRow));
+                const ws = XLSX.utils.json_to_sheet(clsList.map(s => buildExcelRow(s, exportTimestamp)));
                 XLSX.utils.book_append_sheet(wb, ws, sanitizeSheetName(cls, usedNames));
             });
 
-            const wsAll = XLSX.utils.json_to_sheet(sorted.map(buildExcelRow));
+            const wsAll = XLSX.utils.json_to_sheet(sorted.map(s => buildExcelRow(s, exportTimestamp)));
             XLSX.utils.book_append_sheet(wb, wsAll, sanitizeSheetName('Semua Kelas', usedNames));
 
             XLSX.writeFile(wb, `Rekod_Markah_Amali_${getTodayDateStr()}.xlsx`);
@@ -2303,20 +2243,7 @@
             loadLocalCache();
             applyBranding();
             populateClassDropdowns();
-
-            try {
-                const savedPass = sessionStorage.getItem(SESSION_LEC_KEY);
-                if (savedPass) {
-                    lecturerSessionPassword = savedPass;
-                    currentUser = { role: 'lecturer' };
-                    switchView('lecturer');
-                } else {
-                    switchView('login');
-                }
-            } catch (e) {
-                switchView('login');
-            }
-
+            switchView('login');
             await fetchAllFromServer(false);
         });
     </script>
